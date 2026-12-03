@@ -48,7 +48,7 @@ const price = p => typeof p === 'number'
   ? `$${p.toFixed(2)}`
   : (p ? String(p) : t('menu.noprice'));
 
-const FRAMES = ['arco', 'escalon', 'octo', 'postal', 'ovalo'];
+const FRAMES = ['arco', 'escalon', 'ojiva', 'postal', 'clave'];
 function photoHTML(ph, eager, i = 0) {
   if (!ph) return '';
   const base = `assets/img/${ph.src}`;
@@ -373,6 +373,7 @@ function embers() {
 /* ---------- arranque ---------- */
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 document.querySelectorAll('[data-maps]').forEach(a => { a.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE)}`; });
+document.querySelector(`.cv-horario__dia[data-day="${new Date().getDay()}"]`)?.classList.add('is-today');
 document.querySelectorAll('[data-waze]').forEach(a => { a.href = `https://waze.com/ul?q=${encodeURIComponent(PLACE)}&navigate=yes`; });
 applyLang();
 stuckLine();

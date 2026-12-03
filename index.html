@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-type="place" data-radius="soft" data-buttons="block" data-motion>
+<html lang="es" data-type="place" data-radius="soft" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -62,6 +62,7 @@
   <symbol id="i-star" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   <symbol id="i-forja" viewBox="0 0 120 20"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h30M88 10h30"/><path d="M32 10c5 0 7-5 12-5 3.5 0 5 2.6 3.4 4.8-1.5 2-4.6 1.4-4.6-.8"/><path d="M32 10c5 0 7 5 12 5 3.5 0 5-2.6 3.4-4.8"/><path d="M88 10c-5 0-7-5-12-5-3.5 0-5 2.6-3.4 4.8 1.5 2 4.6 1.4 4.6-.8"/><path d="M88 10c-5 0-7 5-12 5-3.5 0-5-2.6-3.4-4.8"/><path d="M60 3.5l5 6.5-5 6.5-5-6.5z"/><circle cx="51" cy="10" r="1.2" fill="currentColor"/><circle cx="69" cy="10" r="1.2" fill="currentColor"/></g></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></g></symbol>
   <symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 22c4 0 7-2.8 7-6.8 0-3.5-2.4-5.6-3.6-8.2-.6 1.8-1.6 2.9-2.8 3.3.4-3.3-.9-6.2-3.6-8.3.2 3.2-1.5 5.1-3 7C4.8 10.6 5 12.4 5 15.2 5 19.2 8 22 12 22Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 22c-1.7 0-3-1.2-3-3 0-1.6 1.1-2.6 1.8-3.8.4 1 1 1.5 1.7 1.6.1-1.3.6-2.3 1.4-3 .3 1.5 2.1 2.6 2.1 5.2 0 1.8-1.3 3-4 3Z"/></symbol>
   <symbol id="i-house" viewBox="0 0 48 34"><path d="M0 34V6h6V0h4v6h4v4h20V6h4V0h4v6h6v28H28V24a4 4 0 0 0-8 0v10z"/><path d="M14 10l10-10 10 10z"/></symbol>
 </svg>
@@ -111,11 +112,11 @@
       </div>
       <ul class="cv-hero__facts" style="--i:4">
         <li><a class="rating" href="#opiniones">
-          <span class="stars" style="--score: 4.6" role="img" aria-label="Calificación de 4.6 de 5 estrellas en Google" data-i18n-attr="aria-label:hero.rating.aria">
+          <span class="stars" style="--score: 4.6" role="img" aria-label="Calificación de 4.6 de 5 estrellas según nuestros clientes" data-i18n-attr="aria-label:hero.rating.aria">
             <span class="stars__row" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
             <span class="stars__row stars__fill" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
           </span>
-          <span data-i18n="hero.rating">4.6 de 5 en Google</span>
+          <span data-i18n="hero.rating">4.6 de 5 según nuestros clientes</span>
         </a></li>
         <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="visit.where">Camino a Suchitoto, Cuscatlán</span></li>
         <li class="cv-hide-phone"><svg aria-hidden="true"><use href="#i-flame"/></svg><span data-i18n="hero.fire">Asados al fuego de leña</span></li>
@@ -184,7 +185,7 @@
               <span class="stars__row"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
               <span class="stars__row stars__fill"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
             </span>
-            <span class="cv-score__label" data-i18n="rev.score">de 5 en Google</span>
+            <span class="cv-score__label" data-i18n="rev.score">de 5, según nuestros clientes</span>
             <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante%20Ciudad%20Vieja%20Suchitoto" data-maps target="_blank" rel="noopener" data-i18n="rev.link">Leer las opiniones en Google</a>
           </div>
         </div>
@@ -284,17 +285,25 @@
         <h2 id="visit-h" data-i18n="visit.h2">Cómo llegar</h2>
         <svg class="cv-orn" aria-hidden="true"><use href="#i-forja"/></svg>
         <address class="visit__where"><svg aria-hidden="true"><use href="#i-pin"/></svg><span><span data-i18n="visit.where">Camino a Suchitoto, Cuscatlán</span><small data-i18n="visit.near">Cerca del sitio arqueológico Ciudad Vieja.</small></span></address>
-        <div class="btn-row visit__go">
-          <a class="btn btn--secondary" data-maps href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante%20Ciudad%20Vieja%20Suchitoto" target="_blank" rel="noopener"><img src="assets/brand/google-maps.svg" width="18" height="18" alt=""><span data-i18n="visit.maps">Google Maps</span></a>
-          <a class="btn btn--secondary" data-waze href="https://waze.com/ul?q=Restaurante%20Ciudad%20Vieja%20Suchitoto&amp;navigate=yes" target="_blank" rel="noopener"><img src="assets/brand/waze.svg" width="18" height="18" alt=""><span data-i18n="visit.waze">Waze</span></a>
+        <div class="cv-rutas">
+          <a class="cv-ruta cv-ruta--maps" data-maps href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante%20Ciudad%20Vieja%20Suchitoto" target="_blank" rel="noopener"><span class="cv-ruta__ico"><img src="assets/brand/google-maps.svg" width="22" height="22" alt=""></span><span class="cv-ruta__txt"><strong data-i18n="visit.maps">Google Maps</strong><small data-i18n="visit.maps.s">Ver el lugar y la ruta</small></span><svg class="cv-ruta__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="cv-ruta cv-ruta--waze" data-waze href="https://waze.com/ul?q=Restaurante%20Ciudad%20Vieja%20Suchitoto&amp;navigate=yes" target="_blank" rel="noopener"><span class="cv-ruta__ico"><img src="assets/brand/waze.svg" width="22" height="22" alt=""></span><span class="cv-ruta__txt"><strong data-i18n="visit.waze">Waze</strong><small data-i18n="visit.waze.s">Navegar hasta aquí</small></span><svg class="cv-ruta__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-        <dl class="visit__facts" data-assumed>
-          <div><dt data-i18n="visit.hours.h">Horario</dt><dd data-i18n="visit.hours.p">Antes de su visita, confirme el horario por WhatsApp.</dd></div>
+        <dl class="visit__facts">
           <div><dt data-i18n="visit.wa.h">WhatsApp</dt><dd><a class="link link--plain" data-wa="wa.fab" href="https://wa.me/50379371038" target="_blank" rel="noopener">+503 7937 1038</a></dd></div>
         </dl>
       </div>
       <div class="cv-visit__photo" data-reveal style="--i:1"><figure class="marco marco--postal marco--der cv-visit__fig"><div class="marco__win"><img src="assets/img/photo-f72331049-960.webp" srcset="assets/img/photo-f72331049-500.webp 500w, assets/img/photo-f72331049-960.webp 960w, assets/img/photo-f72331049.webp 1280w" sizes="(max-width: 1023px) 92vw, 588px" width="1280" height="719" alt="Lago Suchitlán con una isla verde, cerca de Suchitoto" loading="lazy" decoding="async" data-inner="0.12"></div></figure>
         <svg class="cv-sello" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sello-a" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" stroke-width="1"/><text font-size="9.6" letter-spacing="1.5" font-family="Figtree, sans-serif" font-weight="600" fill="currentColor"><textPath href="#sello-a">SUCHITOTO · CUSCATLÁN · EL SALVADOR ·</textPath></text><use href="#i-house" x="42" y="47" width="36" height="26" fill="currentColor"/></svg></div>
+      <div class="cv-horario" role="group" data-reveal style="--i:2" aria-labelledby="hours-h">
+        <div class="cv-horario__head">
+          <svg class="cv-horario__ico" aria-hidden="true"><use href="#i-reloj"/></svg>
+          <h3 id="hours-h" data-i18n="hours.h">Horarios de atención</h3>
+          <p data-i18n="hours.note">Pronto publicamos el horario de cada día. Mientras tanto, confírmelo por WhatsApp antes de venir.</p>
+          <a class="link cv-horario__ask" data-wa="wa.hours" href="https://wa.me/50379371038" target="_blank" rel="noopener" data-i18n="hours.ask">Preguntar el horario</a>
+        </div>
+        <ol class="cv-horario__dias"><li class="cv-horario__dia" data-day="1"><span class="cv-horario__nom" data-i18n="day.1">Lunes</span><span class="cv-horario__hoy" data-i18n="hours.today">Hoy</span><span class="cv-horario__h" data-hours data-i18n="hours.tbd">Por confirmar</span></li><li class="cv-horario__dia" data-day="2"><span class="cv-horario__nom" data-i18n="day.2">Martes</span><span class="cv-horario__hoy" data-i18n="hours.today">Hoy</span><span class="cv-horario__h" data-hours data-i18n="hours.tbd">Por confirmar</span></li><li class="cv-horario__dia" data-day="3"><span class="cv-horario__nom" data-i18n="day.3">Miércoles</span><span class="cv-horario__hoy" data-i18n="hours.today">Hoy</span><span class="cv-horario__h" data-hours data-i18n="hours.tbd">Por confirmar</span></li><li class="cv-horario__dia" data-day="4"><span class="cv-horario__nom" data-i18n="day.4">Jueves</span><span class="cv-horario__hoy" data-i18n="hours.today">Hoy</span><span class="cv-horario__h" data-hours data-i18n="hours.tbd">Por confirmar</span></li><li class="cv-horario__dia" data-day="5"><span class="cv-horario__nom" data-i18n="day.5">Viernes</span><span class="cv-horario__hoy" data-i18n="hours.today">Hoy</span><span class="cv-horario__h" data-hours data-i18n="hours.tbd">Por confirmar</span></li><li class="cv-horario__dia" data-day="6"><span class="cv-horario__nom" data-i18n="day.6">Sábado</span><span class="cv-horario__hoy" data-i18n="hours.today">Hoy</span><span class="cv-horario__h" data-hours data-i18n="hours.tbd">Por confirmar</span></li><li class="cv-horario__dia" data-day="0"><span class="cv-horario__nom" data-i18n="day.7">Domingo</span><span class="cv-horario__hoy" data-i18n="hours.today">Hoy</span><span class="cv-horario__h" data-hours data-i18n="hours.tbd">Por confirmar</span></li></ol>
+      </div>
     </div>
   </section>
 </main>
