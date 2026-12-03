@@ -63,16 +63,18 @@ function renderMenu() {
   const current = tabs.querySelector('[aria-current="true"]')?.dataset.cat;
   tabs.innerHTML = data.map(c => `<li><a class="menu-tab" href="#cat-${c.id}" data-cat="${c.id}">${esc(c.name[lang])}</a></li>`).join('');
   list.innerHTML = data.map(c => {
-    const rows = (c.items || []).map(it => `
-      <li>
-        <span class="rows__name">${esc(it.name[lang])}${it.desc && it.desc[lang] ? `<small>${esc(it.desc[lang])}</small>` : ''}</span>
-        <span class="rows__value${typeof it.price === 'number' ? '' : ' rows__value--text'}">${esc(price(it.price))}</span>
+    const rows = (c.items || []).map((it, i) => `
+      <li class="dish" style="--i:${Math.min(i, 8)}">
+        <span class="dish__name">${esc(it.name[lang])}</span>
+        <span class="dish__dots" aria-hidden="true"></span>
+        <span class="dish__price${typeof it.price === 'number' ? '' : ' dish__price--text'}">${esc(price(it.price))}</span>
+        ${it.desc && it.desc[lang] ? `<small class="dish__desc">${esc(it.desc[lang])}</small>` : ''}
       </li>`).join('');
     const body = rows
-      ? `<ul class="rows">${rows}</ul>`
+      ? `<ul class="dishes">${rows}</ul>`
       : `<div class="menu-empty"><p>${esc(t('menu.empty'))}</p><a class="link" href="${waLink(t('wa.menu'))}" target="_blank" rel="noopener">${esc(t('menu.ask'))}</a></div>`;
     return `
-    <section class="menu-cat" id="cat-${c.id}" aria-labelledby="cat-${c.id}-h">
+    <section class="menu-cat${seenCats.has(c.id) ? ' in' : ''}" id="cat-${c.id}" aria-labelledby="cat-${c.id}-h">
       <div class="menu-cat__text">
         <h3 class="menu-cat__h" id="cat-${c.id}-h">${esc(c.name[lang])}</h3>
         ${c.intro && c.intro[lang] ? `<p class="menu-cat__intro">${esc(c.intro[lang])}</p>` : ''}
@@ -81,6 +83,8 @@ function renderMenu() {
       ${photoHTML(c.photo)}
     </section>`;
   }).join('');
+  tabs.insertAdjacentHTML('beforeend', '<li class="menu-tabs__ind" aria-hidden="true"></li>');
+  watchCats();
   spy(current);
 }
 
@@ -92,6 +96,15 @@ function mark(id, scrollChip = true) {
   tabs.querySelectorAll('.menu-tab').forEach(a => {
     const on = a.dataset.cat === id;
     if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    if (on) {
+      const ind = tabs.querySelector('.menu-tabs__ind');
+      if (ind) {
+        ind.style.width = `${a.offsetWidth}px`;
+        ind.style.height = `${a.offsetHeight}px`;
+        ind.style.transform = `translate(${a.parentElement.offsetLeft}px, ${a.parentElement.offsetTop}px)`;
+        if (!ind.dataset.ready) requestAnimationFrame(() => { ind.dataset.ready = ''; });
+      }
+    }
     if (on && scrollChip) {
       const row = tabs.parentElement;
       const left = a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2;
@@ -223,7 +236,7 @@ function booking() {
 /* ---------- botón flotante: se aparta mientras se ven los botones de la portada o del formulario ---------- */
 function fab() {
   const btn = document.querySelector('.fab');
-  const guards = [document.querySelector('.hero .btn-row'), document.querySelector('.booking__submit')].filter(Boolean);
+  const guards = [document.querySelector('.cv-hero .btn-row'), document.querySelector('.booking__submit')].filter(Boolean);
   if (!btn || !guards.length || !('IntersectionObserver' in window)) return;
   const on = new Set();
   const io = new IntersectionObserver(es => {
@@ -234,6 +247,100 @@ function fab() {
   guards.forEach(g => io.observe(g));
 }
 
+
+/* ---------- movimiento: revelar al entrar, parallax y brasas. Nada de esto corre con movimiento reducido ---------- */
+const seenCats = new Set();
+let catIO;
+function watchCats() {
+  if (reduced.matches || !('IntersectionObserver' in window)) { document.querySelectorAll('.menu-cat').forEach(c => c.classList.add('in')); return; }
+  catIO?.disconnect();
+  catIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); seenCats.add(e.target.id.slice(4)); catIO.unobserve(e.target);
+  }), { rootMargin: '0px 0px -15% 0px' });
+  document.querySelectorAll('.menu-cat:not(.in)').forEach(c => catIO.observe(c));
+}
+
+function reveal() {
+  const els = document.querySelectorAll('[data-reveal]');
+  if (reduced.matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('rv');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -10% 0px' });
+  els.forEach(el => io.observe(el));
+}
+
+/* parallax: cada capa se mueve una fracción de lo que se desplaza su marco; solo mientras está en pantalla */
+function parallax() {
+  if (reduced.matches) return;
+  const layers = [
+    ...[...document.querySelectorAll('[data-speed]')].map(el => ({ el, box: el.parentElement, k: +el.dataset.speed })),
+    ...[...document.querySelectorAll('[data-inner]')].map(el => ({ el, box: el.parentElement, k: +el.dataset.inner, inner: true })),
+    ...[...document.querySelectorAll('[data-speed-bg]')].map(el => ({ el, box: el.closest('section'), k: +el.dataset.speedBg, inner: true })),
+  ];
+  const hero = document.querySelector('[data-hero-media]');
+  const on = new Set();
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    layers.filter(x => x.box === e.target).forEach(x => e.isIntersecting ? on.add(x) : on.delete(x));
+    if (!raf) raf = requestAnimationFrame(tick);
+  }), { rootMargin: '15% 0px' });
+  new Set(layers.map(l => l.box)).forEach(b => io.observe(b));
+  let raf = 0;
+  const tick = () => {
+    raf = 0;
+    const vh = innerHeight, y = scrollY;
+    if (hero) hero.style.transform = `translate3d(0, ${(Math.min(y, vh * 1.2) * 0.32).toFixed(1)}px, 0)`;
+    on.forEach(({ el, box, k, inner }) => {
+      const r = box.getBoundingClientRect();
+      let d = (r.top + r.height / 2 - vh / 2) * k;
+      // una capa interior nunca sale de su marco: le sobra un 12% arriba y abajo
+      if (inner) { const room = el.offsetHeight * 0.1; d = Math.max(-room, Math.min(room, d)); }
+      el.style.transform = `translate3d(0, ${d.toFixed(1)}px, 0)`;
+    });
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(tick); });
+  tick();
+}
+
+/* brasas: unas chispas que suben del fogón de la portada; se pausan fuera de pantalla */
+function embers() {
+  const c = document.querySelector('.cv-embers');
+  if (!c || reduced.matches || !c.getContext) return;
+  const ctx = c.getContext('2d');
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  let w = 0, h = 0, run = false, raf = 0;
+  const parts = [];
+  const size = () => { w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const spawn = (p, first) => Object.assign(p, {
+    x: w * (0.04 + Math.random() * (w < 640 ? 0.6 : 0.42)), y: first ? h * (0.3 + Math.random() * 0.7) : h * (0.7 + Math.random() * 0.35),
+    vy: 0.35 + Math.random() * 0.8, vx: (Math.random() - 0.35) * 0.35, r: 0.7 + Math.random() * 1.5,
+    life: 0, max: 160 + Math.random() * 220, ph: Math.random() * 6.28, g: 120 + Math.random() * 90,
+  });
+  size();
+  const n = w < 640 ? 22 : 40;
+  for (let i = 0; i < n; i++) parts.push(spawn({}, true));
+  const frame = () => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of parts) {
+      p.life++; p.y -= p.vy; p.x += p.vx + Math.sin(p.life * 0.035 + p.ph) * 0.3;
+      const a = Math.sin(Math.PI * Math.min(1, p.life / p.max));
+      ctx.fillStyle = `rgba(255, ${p.g | 0}, 40, ${(a * 0.18).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.2, 0, 6.283); ctx.fill();
+      ctx.fillStyle = `rgba(255, ${(p.g + 50) | 0}, 90, ${(a * 0.9).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      if (p.life > p.max || p.y < -10) spawn(p, false);
+    }
+    raf = run ? requestAnimationFrame(frame) : 0;
+  };
+  const go = v => { if (v && !run) { run = true; raf = requestAnimationFrame(frame); } else if (!v) run = false; };
+  new IntersectionObserver(([e]) => go(e.isIntersecting && !document.hidden)).observe(c);
+  document.addEventListener('visibilitychange', () => go(!document.hidden && c.getBoundingClientRect().bottom > 0));
+  addEventListener('resize', size);
+}
+
 /* ---------- arranque ---------- */
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 document.querySelectorAll('[data-maps]').forEach(a => { a.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE)}`; });
@@ -242,5 +349,9 @@ applyLang();
 stuckLine();
 fab();
 booking();
+reveal();
+parallax();
+embers();
+requestAnimationFrame(() => document.documentElement.classList.add('is-loaded'));
 document.documentElement.dataset.ready = '';
 window.__cv = { buildMessage, setLang, get lang() { return lang; } };

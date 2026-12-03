@@ -48,18 +48,21 @@
 }
 </style>
 <link rel="stylesheet" href="assets/css/site.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<link rel="stylesheet" href="assets/css/hacienda.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cv-anim')</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('cv-lang');if(l==='en')document.documentElement.lang='en'}catch(e){}</script>
-<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
+<link rel="preload" as="image" href="assets/img/photo-f196543333-780x975.webp" media="(max-width: 639px)">
+<link rel="preload" as="image" href="assets/img/photo-f196543333-1280.webp" media="(min-width: 640px)">
 </head>
 <body>
-<!-- deal: place · palette from the client's logo (start.mjs brand: adobe ground #f4ece2, logo brown #6b4a35) · fraunces/figtree · hero place · nav-split · footer-visit · rhythm space · buttons block · mark: the client's logo · offer pair (category photo beside its rows) · place wall (not used: the experience is the dealt moment) · type moment name (the name set wide in the footer) · moment photo-chapters -->
+<!-- Hacienda al fuego: cal, adobe y barro del logo; teja, arcos de corredor y hierro forjado como detalles; parallax suave y brasas en la portada (todo se detiene con prefers-reduced-motion). -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.24 8.24 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
   <symbol id="i-star" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-forja" viewBox="0 0 120 20"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h30M88 10h30"/><path d="M32 10c5 0 7-5 12-5 3.5 0 5 2.6 3.4 4.8-1.5 2-4.6 1.4-4.6-.8"/><path d="M32 10c5 0 7 5 12 5 3.5 0 5-2.6 3.4-4.8"/><path d="M88 10c-5 0-7-5-12-5-3.5 0-5 2.6-3.4 4.8 1.5 2 4.6 1.4 4.6-.8"/><path d="M88 10c-5 0-7 5-12 5-3.5 0-5-2.6-3.4-4.8"/><path d="M60 3.5l5 6.5-5 6.5-5-6.5z"/><circle cx="51" cy="10" r="1.2" fill="currentColor"/><circle cx="69" cy="10" r="1.2" fill="currentColor"/></g></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 22c4 0 7-2.8 7-6.8 0-3.5-2.4-5.6-3.6-8.2-.6 1.8-1.6 2.9-2.8 3.3.4-3.3-.9-6.2-3.6-8.3.2 3.2-1.5 5.1-3 7C4.8 10.6 5 12.4 5 15.2 5 19.2 8 22 12 22Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 22c-1.7 0-3-1.2-3-3 0-1.6 1.1-2.6 1.8-3.8.4 1 1 1.5 1.7 1.6.1-1.3.6-2.3 1.4-3 .3 1.5 2.1 2.6 2.1 5.2 0 1.8-1.3 3-4 3Z"/></symbol>
   <symbol id="i-house" viewBox="0 0 48 34"><path d="M0 34V6h6V0h4v6h4v4h20V6h4V0h4v6h6v28H28V24a4 4 0 0 0-8 0v10z"/><path d="M14 10l10-10 10 10z"/></symbol>
 </svg>
 
@@ -88,41 +91,46 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
-    <picture class="hero__bg" data-phone-fill>
-      <source media="(max-width: 639px)" srcset="assets/img/photo-f196543333-780x975.webp 780w" sizes="100vw">
-      <img src="assets/img/photo-f196543333-1280.webp" srcset="assets/img/photo-f196543333-500.webp 500w, assets/img/photo-f196543333-960.webp 960w, assets/img/photo-f196543333-1280.webp 1280w" sizes="100vw" width="1280" height="962" alt="Fuego de leña encendido junto a una parrilla con dos cortes de res sobre brasas" style="--ly-pos: 55% 45%" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="stand-in">
-    </picture>
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__text">
-        <div class="hero__copy">
-          <h1 id="hero-h" data-i18n="hero.h1">Asados a la leña, como en la hacienda</h1>
-          <p class="hero__lead" data-i18n="hero.lead">Carne, pollo y costillas al fuego de leña, camino a Suchitoto. Para venir en familia.</p>
-          <a class="rating" href="#opiniones">
-            <span class="stars" style="--score: 4.6" role="img" aria-label="Calificación de 4.6 de 5 estrellas en Google" data-i18n-attr="aria-label:hero.rating.aria">
-              <span class="stars__row" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-              <span class="stars__row stars__fill" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-            </span>
-            <span data-i18n="hero.rating">4.6 de 5 en Google</span>
-          </a>
-          <div class="btn-row">
-            <a class="btn btn--secondary" href="#menu" data-i18n="hero.menu">Ver el menú</a>
-            <a class="btn btn--primary" href="#reservar" data-i18n="hero.book">Reservar mesa</a>
-          </div>
+  <section class="cv-hero" aria-labelledby="hero-h">
+    <div class="cv-hero__media" data-hero-media>
+      <picture>
+        <source media="(max-width: 639px)" srcset="assets/img/photo-f196543333-780x975.webp 780w" sizes="100vw">
+        <img class="cv-hero__img" src="assets/img/photo-f196543333-1280.webp" srcset="assets/img/photo-f196543333-960.webp 960w, assets/img/photo-f196543333-1280.webp 1280w" sizes="100vw" width="1280" height="962" alt="Fuego de leña encendido junto a una parrilla con dos cortes de res sobre brasas" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <canvas class="cv-embers" aria-hidden="true"></canvas>
+    <div class="wrap cv-hero__inner">
+      <img class="cv-hero__logo" src="assets/brand/logo-light.svg" width="600" height="280" alt="Restaurante Ciudad Vieja, asados a leña" style="--i:0">
+      <div class="cv-hero__copy">
+        <h1 id="hero-h" style="--i:1" data-i18n="hero.h1">Asados a la leña, como en la hacienda</h1>
+        <p class="cv-hero__lead" style="--i:2" data-i18n="hero.lead">Carne, pollo y costillas al fuego de leña, camino a Suchitoto. Para venir en familia.</p>
+        <div class="btn-row cv-hero__btns" style="--i:3">
+          <a class="btn btn--primary cv-btn--light" href="#reservar" data-i18n="hero.book">Reservar mesa</a>
+          <a class="btn btn--secondary cv-btn--ghost" href="#menu" data-i18n="hero.menu">Ver el menú</a>
         </div>
-        <img class="hero__logo" src="assets/brand/logo.svg" width="600" height="280" alt="Restaurante Ciudad Vieja, asados a leña">
       </div>
-    </div></div>
+      <ul class="cv-hero__facts" style="--i:4">
+        <li><a class="rating" href="#opiniones">
+          <span class="stars" style="--score: 4.6" role="img" aria-label="Calificación de 4.6 de 5 estrellas en Google" data-i18n-attr="aria-label:hero.rating.aria">
+            <span class="stars__row" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <span class="stars__row stars__fill" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+          </span>
+          <span data-i18n="hero.rating">4.6 de 5 en Google</span>
+        </a></li>
+        <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="visit.where">Camino a Suchitoto, Cuscatlán</span></li>
+        <li class="cv-hide-phone"><svg aria-hidden="true"><use href="#i-flame"/></svg><span data-i18n="hero.fire">Asados al fuego de leña</span></li>
+      </ul>
+    </div>
   </section>
 
-  <section class="section menu" id="menu" aria-labelledby="menu-h">
+  <section class="section menu cv-cal" id="menu" aria-labelledby="menu-h">
+    <div class="teja" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="section-head section-head--row">
-        <div>
-          <h2 id="menu-h" data-i18n="menu.h2">El menú</h2>
-          <p data-i18n="menu.lead">Todo sale del fogón de leña. Elija una categoría.</p>
-        </div>
-        <p class="notice" role="note"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="menu.notice">Menú y precios de muestra para esta vista previa; se reemplazan por el menú real.</span></p>
+      <div class="cv-head" data-reveal>
+        <p class="cv-eyebrow"><span data-i18n="menu.eyebrow">La carta</span><svg aria-hidden="true"><use href="#i-forja"/></svg></p>
+        <h2 id="menu-h" data-i18n="menu.h2">El menú</h2>
+        <p class="cv-head__lead" data-i18n="menu.lead">Todo sale del fogón de leña. Elija una categoría.</p>
+        <p class="notice" role="note"><span data-i18n="menu.notice">Menú y precios de muestra para esta vista previa; se reemplazan por el menú real.</span></p>
       </div>
       <nav class="menu-tabs" aria-label="Categorías del menú" data-i18n-attr="aria-label:menu.cats">
         <div class="menu-tabs__row"><ul class="menu-tabs__list" id="menu-tabs-list"></ul></div>
@@ -131,22 +139,30 @@
     </div>
   </section>
 
-  <section class="section" id="experiencia" data-moment="photo-chapters" aria-labelledby="exp-h">
-    <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="exp-h" data-i18n="exp.h2">La experiencia</h2><p data-i18n="exp.lead">Lo que la gente viene a buscar, en tres fotos.</p></div>
-      <ol class="mo-ph__list">
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f2578642.webp" srcset="assets/img/photo-f2578642-500.webp 500w, assets/img/photo-f2578642-960.webp 960w, assets/img/photo-f2578642.webp 1280w" sizes="(max-width: 639px) 260vw, 100vw" width="1280" height="853" alt="Parrilla de ladrillo con leña ardiendo y carne asándose" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+  <section class="section cv-corredor" id="experiencia" aria-labelledby="exp-h">
+    <div class="teja" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="cv-head cv-head--center" data-reveal>
+        <p class="cv-eyebrow"><span data-i18n="exp.eyebrow">La casa</span><svg aria-hidden="true"><use href="#i-forja"/></svg></p>
+        <h2 id="exp-h" data-i18n="exp.h2">La experiencia</h2>
+        <p class="cv-head__lead" data-i18n="exp.lead">Lo que la gente viene a buscar, en tres fotos.</p>
+      </div>
+      <ol class="cv-arcos">
+        <li class="cv-arco" data-reveal style="--i:0">
+          <div class="cv-arco__frame" data-speed="0.06"><figure class="cv-arco__pic"><img src="assets/img/photo-f2578642-960.webp" srcset="assets/img/photo-f2578642-500.webp 500w, assets/img/photo-f2578642-960.webp 960w, assets/img/photo-f2578642.webp 1280w" sizes="(max-width: 1023px) 92vw, 400px" width="1280" height="853" alt="Parrilla de ladrillo con leña ardiendo y carne asándose" loading="lazy" decoding="async" data-inner="0.12"></figure></div>
+          <p class="cv-arco__num" aria-hidden="true">I</p>
           <h3 data-i18n="exp.1.h">El fuego de leña</h3>
           <p data-i18n="exp.1.p">La brasa de leña le da al asado su sabor ahumado. Se siente desde que uno se acerca al fogón.</p>
         </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f165249513-960.webp" srcset="assets/img/photo-f165249513-500.webp 500w, assets/img/photo-f165249513-960.webp 900w" sizes="100vw" width="900" height="1200" alt="Patio de una hacienda salvadoreña con fuente de piedra, jardín y techo de teja" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+        <li class="cv-arco cv-arco--mid" data-reveal style="--i:1">
+          <div class="cv-arco__frame" data-speed="-0.05"><figure class="cv-arco__pic"><img src="assets/img/photo-f165249513-960.webp" srcset="assets/img/photo-f165249513-500.webp 500w, assets/img/photo-f165249513-960.webp 900w" sizes="(max-width: 1023px) 92vw, 400px" width="900" height="1200" alt="Patio de una hacienda salvadoreña con fuente de piedra, jardín y techo de teja" loading="lazy" decoding="async" data-inner="0.12"></figure></div>
+          <p class="cv-arco__num" aria-hidden="true">II</p>
           <h3 data-i18n="exp.2.h">Estilo de hacienda</h3>
           <p data-i18n="exp.2.p">Un ambiente rústico de hacienda salvadoreña, para comer sin prisa camino a Suchitoto.</p>
         </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f203273584.webp" srcset="assets/img/photo-f203273584-500.webp 500w, assets/img/photo-f203273584-960.webp 960w, assets/img/photo-f203273584.webp 1280w" sizes="(max-width: 639px) 260vw, 100vw" width="1280" height="853" alt="Manos de un adulto y de un niño compartiendo aguacate y fruta en la mesa" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+        <li class="cv-arco" data-reveal style="--i:2">
+          <div class="cv-arco__frame" data-speed="0.06"><figure class="cv-arco__pic"><img src="assets/img/photo-f203273584-960.webp" srcset="assets/img/photo-f203273584-500.webp 500w, assets/img/photo-f203273584-960.webp 960w, assets/img/photo-f203273584.webp 1280w" sizes="(max-width: 1023px) 92vw, 400px" width="1280" height="853" alt="Manos de un adulto y de un niño compartiendo aguacate y fruta en la mesa" loading="lazy" decoding="async" data-inner="0.12"></figure></div>
+          <p class="cv-arco__num" aria-hidden="true">III</p>
           <h3 data-i18n="exp.3.h">Ambiente familiar</h3>
           <p data-i18n="exp.3.p">Mesas para la familia completa, de los abuelos a los niños, con el asado al centro.</p>
         </li>
@@ -154,44 +170,56 @@
     </div>
   </section>
 
-  <section class="section reviews" id="opiniones" aria-labelledby="rev-h">
-    <div class="wrap grid grid--top">
-      <div class="reviews__score span-6">
-        <h2 id="rev-h" data-i18n="rev.h2">Lo que más destacan nuestros clientes</h2>
-        <p class="score">
-          <span class="stars stars--lg" style="--score: 4.6" aria-hidden="true">
-            <span class="stars__row"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-            <span class="stars__row stars__fill"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-          </span>
-          <span class="score__label"><b>4.6</b> <span data-i18n="rev.score">de 5 en Google</span></span>
-        </p>
-        <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante%20Ciudad%20Vieja%20Suchitoto" data-maps target="_blank" rel="noopener" data-i18n="rev.link">Leer las opiniones en Google</a>
+  <section class="section reviews cv-adobe" id="opiniones" aria-labelledby="rev-h">
+    <div class="wrap">
+      <div class="cv-rev__head">
+        <div class="cv-head" data-reveal>
+          <p class="cv-eyebrow"><span data-i18n="rev.eyebrow">Opiniones en Google</span><svg aria-hidden="true"><use href="#i-forja"/></svg></p>
+          <h2 id="rev-h" data-i18n="rev.h2">Lo que más destacan nuestros clientes</h2>
+        </div>
+        <div class="cv-score" data-reveal style="--i:1">
+          <p class="cv-score__num">4.6</p>
+          <div class="cv-score__side">
+            <span class="stars stars--lg" style="--score: 4.6" aria-hidden="true">
+              <span class="stars__row"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+              <span class="stars__row stars__fill"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            </span>
+            <span class="cv-score__label" data-i18n="rev.score">de 5 en Google</span>
+            <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante%20Ciudad%20Vieja%20Suchitoto" data-maps target="_blank" rel="noopener" data-i18n="rev.link">Leer las opiniones en Google</a>
+          </div>
+        </div>
       </div>
-      <ol class="reviews__list span-6 start-7">
-        <li class="theme">
-          <div><h3 data-i18n="rev.1.h">Los asados a la leña</h3><p data-i18n="rev.1.p">Carne, pollo y costillas con sabor a fuego de leña.</p></div>
-          <figure class="theme__photo pl-photo"><img src="assets/img/photo-f73735899-500.webp" srcset="assets/img/photo-f73735899-500.webp 500w, assets/img/photo-f73735899-960.webp 960w" sizes="(max-width: 639px) 112px, 200px" width="500" height="347" alt="Costillas de cerdo doradas sobre la parrilla" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+      <ol class="cv-temas">
+        <li class="cv-tema" data-reveal style="--i:0">
+          <figure class="cv-tema__pic"><img src="assets/img/photo-f73735899-960.webp" srcset="assets/img/photo-f73735899-500.webp 500w, assets/img/photo-f73735899-960.webp 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 390px" width="960" height="666" alt="Costillas de cerdo doradas sobre la parrilla" loading="lazy" decoding="async"></figure>
+          <div class="cv-tema__body"><p class="cv-tema__num" aria-hidden="true">I</p><h3 data-i18n="rev.1.h">Los asados a la leña</h3><p data-i18n="rev.1.p">Carne, pollo y costillas con sabor a fuego de leña.</p></div>
         </li>
-        <li class="theme">
-          <div><h3 data-i18n="rev.2.h">El estilo de hacienda</h3><p data-i18n="rev.2.p">Un lugar rústico, con el carácter de las haciendas salvadoreñas.</p></div>
-          <figure class="theme__photo pl-photo"><img src="assets/img/photo-f31344019-500.webp" srcset="assets/img/photo-f31344019-500.webp 500w, assets/img/photo-f31344019-960.webp 960w" sizes="(max-width: 639px) 112px, 200px" width="500" height="375" alt="Patio rústico con comal de ladrillo, banca azul y macetas con flores" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+        <li class="cv-tema" data-reveal style="--i:1">
+          <figure class="cv-tema__pic"><img src="assets/img/photo-f31344019-960.webp" srcset="assets/img/photo-f31344019-500.webp 500w, assets/img/photo-f31344019-960.webp 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 390px" width="960" height="720" alt="Patio rústico con comal de ladrillo, banca azul y macetas con flores" loading="lazy" decoding="async"></figure>
+          <div class="cv-tema__body"><p class="cv-tema__num" aria-hidden="true">II</p><h3 data-i18n="rev.2.h">El estilo de hacienda</h3><p data-i18n="rev.2.p">Un lugar rústico, con el carácter de las haciendas salvadoreñas.</p></div>
         </li>
-        <li class="theme">
-          <div><h3 data-i18n="rev.3.h">El ambiente familiar</h3><p data-i18n="rev.3.p">Un lugar para venir con niños, abuelos y amigos.</p></div>
-          <figure class="theme__photo pl-photo"><img src="assets/img/photo-f202930983-500.webp" srcset="assets/img/photo-f202930983-500.webp 500w, assets/img/photo-f202930983-960.webp 960w" sizes="(max-width: 639px) 112px, 200px" width="500" height="373" alt="Tortillas de maíz hechas a mano sobre un mantel de tela" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+        <li class="cv-tema" data-reveal style="--i:2">
+          <figure class="cv-tema__pic"><img src="assets/img/photo-f202930983-960.webp" srcset="assets/img/photo-f202930983-500.webp 500w, assets/img/photo-f202930983-960.webp 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 390px" width="960" height="716" alt="Tortillas de maíz hechas a mano sobre un mantel de tela" loading="lazy" decoding="async"></figure>
+          <div class="cv-tema__body"><p class="cv-tema__num" aria-hidden="true">III</p><h3 data-i18n="rev.3.h">El ambiente familiar</h3><p data-i18n="rev.3.p">Un lugar para venir con niños, abuelos y amigos.</p></div>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="section booking" id="reservar" aria-labelledby="book-h">
-    <div class="wrap">
-      <div class="section-head">
+  <section class="section booking cv-reserva" id="reservar" aria-labelledby="book-h">
+    <div class="cv-reserva__bg" aria-hidden="true"><img data-speed-bg="0.2" src="assets/img/photo-f193683517-960.webp" srcset="assets/img/photo-f193683517-500.webp 500w, assets/img/photo-f193683517-960.webp 960w" sizes="100vw" width="960" height="1280" alt="" loading="lazy" decoding="async"></div>
+    <div class="wrap cv-reserva__grid">
+      <div class="cv-reserva__intro" data-reveal>
+        <p class="cv-eyebrow"><span data-i18n="book.eyebrow">Reservas</span><svg aria-hidden="true"><use href="#i-forja"/></svg></p>
         <h2 id="book-h" data-i18n="book.h2">Reserve su mesa</h2>
-        <p data-i18n="book.lead">Llene estos datos y le abrimos WhatsApp con el mensaje listo. Solo toque Enviar.</p>
+        <p class="cv-head__lead" data-i18n="book.lead">Llene estos datos y le abrimos WhatsApp con el mensaje listo. Solo toque Enviar.</p>
+        <ol class="cv-pasos">
+          <li><span class="cv-pasos__n" aria-hidden="true">1</span><span data-i18n="book.s1">Llene sus datos</span></li>
+          <li><span class="cv-pasos__n" aria-hidden="true">2</span><span data-i18n="book.s2">Se abre WhatsApp con el mensaje listo</span></li>
+          <li><span class="cv-pasos__n" aria-hidden="true">3</span><span data-i18n="book.s3">Le confirmamos su mesa</span></li>
+        </ol>
       </div>
-      <div class="grid grid--top booking__grid">
-        <form class="booking__form span-6" id="booking" action="https://wa.me/50379371038" method="get" novalidate>
+        <form class="booking__form cv-carta" data-reveal style="--i:1" id="booking" action="https://wa.me/50379371038" method="get" novalidate>
           <div class="field">
             <label for="b-name" data-i18n="book.name">Nombre</label>
             <input id="b-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" required aria-describedby="b-name-err">
@@ -231,16 +259,14 @@
           <p class="form__status" role="status" data-status></p>
           <p class="booking__note" data-i18n="book.note">Le confirmamos la reserva por WhatsApp.</p>
         </form>
-        <figure class="pl-photo booking__photo span-6 start-7"><img src="assets/img/photo-f193683517-960.webp" srcset="assets/img/photo-f193683517-500.webp 500w, assets/img/photo-f193683517-960.webp 960w" sizes="(max-width: 1023px) 100vw, 588px" width="960" height="1280" alt="Parrilla sobre brasas con carne, chorizo y elotes" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
-      </div>
     </div>
   </section>
 
-  <section class="section visit" id="ubicacion" data-place="visit" aria-labelledby="visit-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="visit-h" data-i18n="visit.h2">Cómo llegar</h2></div>
-      <div class="grid grid--top">
-      <div class="visit__panel span-6">
+  <section class="section visit cv-cal" id="ubicacion" data-place="visit" aria-labelledby="visit-h">
+    <div class="wrap cv-visit__grid">
+      <div class="cv-visit__text" data-reveal>
+        <p class="cv-eyebrow"><span data-i18n="visit.eyebrow">Ubicación</span><svg aria-hidden="true"><use href="#i-forja"/></svg></p>
+        <h2 id="visit-h" data-i18n="visit.h2">Cómo llegar</h2>
         <address class="visit__where"><svg aria-hidden="true"><use href="#i-pin"/></svg><span><span data-i18n="visit.where">Camino a Suchitoto, Cuscatlán</span><small data-i18n="visit.near">Cerca del sitio arqueológico Ciudad Vieja.</small></span></address>
         <div class="btn-row visit__go">
           <a class="btn btn--secondary" data-maps href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante%20Ciudad%20Vieja%20Suchitoto" target="_blank" rel="noopener"><img src="assets/brand/google-maps.svg" width="18" height="18" alt=""><span data-i18n="visit.maps">Google Maps</span></a>
@@ -251,13 +277,13 @@
           <div><dt data-i18n="visit.wa.h">WhatsApp</dt><dd><a class="link link--plain" data-wa="wa.fab" href="https://wa.me/50379371038" target="_blank" rel="noopener">+503 7937 1038</a></dd></div>
         </dl>
       </div>
-      <figure class="pl-photo visit__photo span-6 start-7"><img src="assets/img/photo-f72331049.webp" srcset="assets/img/photo-f72331049-500.webp 500w, assets/img/photo-f72331049-960.webp 960w, assets/img/photo-f72331049.webp 1280w" sizes="(max-width: 1023px) 100vw, 1000px" width="1280" height="719" alt="Lago Suchitlán con una isla verde, cerca de Suchitoto" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
-      </div>
+      <div class="cv-visit__photo" data-reveal style="--i:1"><figure class="cv-arco__pic cv-arco__pic--wide"><img src="assets/img/photo-f72331049-960.webp" srcset="assets/img/photo-f72331049-500.webp 500w, assets/img/photo-f72331049-960.webp 960w, assets/img/photo-f72331049.webp 1280w" sizes="(max-width: 1023px) 92vw, 588px" width="1280" height="719" alt="Lago Suchitlán con una isla verde, cerca de Suchitoto" loading="lazy" decoding="async" data-inner="0.12"></figure></div>
     </div>
   </section>
 </main>
 
 <footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+  <div class="teja" aria-hidden="true"></div>
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="close__row">
