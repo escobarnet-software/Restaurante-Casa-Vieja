@@ -28,6 +28,7 @@ function applyLang() {
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(t(a.dataset.wa)); });
   renderMenu();
+  refreshSum();
   // los errores visibles del formulario se vuelven a escribir en el idioma nuevo
   document.querySelectorAll('.field__error:not([hidden])').forEach(err => { if (err.dataset.key) err.textContent = t(err.dataset.key); });
 }
@@ -47,12 +48,13 @@ const price = p => typeof p === 'number'
   ? `$${p.toFixed(2)}`
   : (p ? String(p) : t('menu.noprice'));
 
-function photoHTML(ph, eager) {
+const FRAMES = ['arco', 'escalon', 'octo', 'postal', 'ovalo'];
+function photoHTML(ph, eager, i = 0) {
   if (!ph) return '';
   const base = `assets/img/${ph.src}`;
   const set = ph.sizes.map(w => `${base}${w === 1280 && ph.sizes.length === 3 ? '' : '-' + w}.webp ${w}w`).join(', ');
   const src = `${base}${ph.sizes.at(-1) === 1280 && ph.sizes.length === 3 ? '' : '-' + ph.sizes.at(-1)}.webp`;
-  return `<figure class="menu-cat__photo pl-photo"><img src="${src}" srcset="${set}" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 45vw, 486px" width="${ph.w}" height="${ph.h}" alt="${esc(ph.alt[lang])}" ${eager ? '' : 'loading="lazy"'} decoding="async" data-source="stand-in" data-subject="stand-in"></figure>`;
+  return `<figure class="menu-cat__photo marco marco--${FRAMES[i % FRAMES.length]}"><div class="marco__win"><img src="${src}" srcset="${set}" sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) 45vw, 486px" width="${ph.w}" height="${ph.h}" alt="${esc(ph.alt[lang])}" ${eager ? '' : 'loading="lazy"'} decoding="async" data-source="stand-in" data-subject="stand-in"></div></figure>`;
 }
 
 function renderMenu() {
@@ -62,7 +64,7 @@ function renderMenu() {
   if (!list || !tabs) return;
   const current = tabs.querySelector('[aria-current="true"]')?.dataset.cat;
   tabs.innerHTML = data.map(c => `<li><a class="menu-tab" href="#cat-${c.id}" data-cat="${c.id}">${esc(c.name[lang])}</a></li>`).join('');
-  list.innerHTML = data.map(c => {
+  list.innerHTML = data.map((c, ci) => {
     const rows = (c.items || []).map((it, i) => `
       <li class="dish" style="--i:${Math.min(i, 8)}">
         <span class="dish__name">${esc(it.name[lang])}</span>
@@ -80,7 +82,7 @@ function renderMenu() {
         ${c.intro && c.intro[lang] ? `<p class="menu-cat__intro">${esc(c.intro[lang])}</p>` : ''}
         ${body}
       </div>
-      ${photoHTML(c.photo)}
+      ${photoHTML(c.photo, false, ci)}
     </section>`;
   }).join('');
   tabs.insertAdjacentHTML('beforeend', '<li class="menu-tabs__ind" aria-hidden="true"></li>');
@@ -147,6 +149,12 @@ function fmtDate(iso) {
   const s = new Date(y, m - 1, d).toLocaleDateString(lang === 'en' ? 'en-US' : 'es-SV', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
+function fmtShort(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const s = new Date(y, m - 1, d).toLocaleDateString(lang === 'en' ? 'en-US' : 'es-SV', { weekday: 'short', day: 'numeric', month: 'short' });
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+let refreshSum = () => {};
 function fmtTime(hm) {
   const [h, m] = hm.split(':').map(Number);
   const d = new Date(2000, 0, 1, h, m);
@@ -209,6 +217,27 @@ function booking() {
     r.closest('label').addEventListener('pointerdown', () => { r.dataset.was = String(r.checked); });
     r.addEventListener('click', () => { if (r.dataset.was === 'true') { r.checked = false; } r.dataset.was = 'false'; });
   });
+
+  // el talón del boleto repite lo que se va llenando
+  const setSum = (k, v) => {
+    const el = document.querySelector(`[data-sum="${k}"]`);
+    if (!el || el.textContent === v) return;
+    el.textContent = v;
+    if (!reduced.matches) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+  };
+  const updSum = () => {
+    const occ = form.querySelector('input[name="occasion"]:checked');
+    setSum('name', form.elements.name.value.trim() || '—');
+    setSum('date', date.value ? fmtShort(date.value) : '—');
+    setSum('time', form.elements.time.value ? fmtTime(form.elements.time.value) : '—');
+    setSum('people', people.value || '—');
+    setSum('occasion', occ ? t(occ.dataset.key) : '—');
+  };
+  form.addEventListener('input', updSum);
+  form.addEventListener('change', updSum);
+  form.addEventListener('click', () => requestAnimationFrame(updSum));
+  refreshSum = updSum;
+  updSum();
 
   form.addEventListener('submit', e => {
     e.preventDefault();
