@@ -513,3 +513,61 @@ main > section { overflow-x: clip; }
   .cv-horario__nom { grid-area: 1 / 1; } .cv-horario__hoy { grid-area: 1 / 2; } .cv-horario__show { grid-area: 1 / 3; } .cv-horario__h { grid-area: 1 / 4; }
 }
 @media (prefers-reduced-motion: reduce) { .cv-postal, .cv-postal__pic img { transition: none; } }
+
+/* ---------- la hacienda dibujada: el frente con su corredor de arcos, la espadaña, la rueda de carreta ---------- */
+.cv-panorama {
+  --pano: url("../brand/hacienda.svg");
+  pointer-events: none; background-color: var(--barro);
+  -webkit-mask: var(--pano) center bottom / contain no-repeat; mask: var(--pano) center bottom / contain no-repeat;
+}
+/* el pie: la casa al fondo, bajo el nombre; sin las diagonales de antes */
+.footer.closing::before { display: none; }
+.footer.closing .closing__links { padding-bottom: 0 !important; }
+.cv-panorama--pie { position: relative; height: clamp(110px, 17vw, 250px); margin: var(--s-5) auto 0; width: min(100% - 2 * var(--gutter, 24px), 1320px); opacity: .55; }
+.footer__name { font-size: min(10vw, 150px) !important; text-align: center; }
+footer.closing { padding-bottom: 0 !important; }
+.footer.closing { background-image: linear-gradient(to top, color-mix(in oklab, var(--barro) 14%, transparent) 0 18px, transparent 18px), var(--grain); }
+
+/* ---------- quédese en la finca: noche de hacienda ---------- */
+.cv-estadia { position: relative; background: var(--carbon) var(--grain); color: var(--on-dark); padding-bottom: calc(var(--sec-pad) + clamp(90px, 14vw, 210px)) !important; overflow: hidden; }
+.cv-estadia .cv-head h2 { color: var(--on-dark); }
+.cv-estadia .cv-head p { color: var(--on-dark-muted); }
+.cv-panorama--noche { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: min(100%, 1600px); height: clamp(110px, 17vw, 260px); background-color: var(--on-dark); opacity: .16; }
+.cv-estadia__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 26px); margin: 0; padding: 0; list-style: none; }
+.cv-estadia__item {
+  position: relative; display: grid; align-content: start; justify-items: center; gap: 10px; padding: 54px 22px 28px; text-align: center;
+  background: rgba(244, 236, 226, .045); border: 1px solid rgba(244, 236, 226, .2); border-radius: 50% 50% 14px 14px / 110px 110px 14px 14px;
+}
+.cv-estadia__item::before { content: ""; position: absolute; inset: 7px; border: 1px dashed rgba(244, 236, 226, .14); border-radius: 50% 50% 9px 9px / 104px 104px 9px 9px; pointer-events: none; }
+.cv-estadia__ico { width: 58px; height: 58px; color: #e3a27a; margin-bottom: 6px; }
+.cv-estadia__item h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 23px; line-height: 1.15; color: var(--on-dark); }
+.cv-estadia__item p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--on-dark-muted); }
+.cv-estadia__precio { display: grid; gap: 4px; margin-top: 6px !important; padding: 10px 14px; border-radius: 12px; background: rgba(244, 236, 226, .07); }
+.cv-estadia__precio span { font-family: var(--font-display); font-size: 22px; color: var(--on-dark); }
+.cv-estadia__precio small { font-size: 12.5px; line-height: 1.4; color: var(--on-dark-muted); }
+.cv-estadia__link { margin-top: 4px; color: var(--on-dark); text-decoration-color: rgba(244, 236, 226, .45); font-weight: 500; }
+@media (max-width: 1023px) { .cv-estadia__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) {
+  .cv-estadia__grid { grid-template-columns: 1fr; }
+  .cv-estadia__item { padding: 44px 20px 24px; border-radius: 50% 50% 14px 14px / 64px 64px 14px 14px; }
+  .cv-estadia__item::before { border-radius: 50% 50% 9px 9px / 58px 58px 9px 9px; }
+}
+/* el horario: los días cerrados en tono bajo */
+.cv-horario__dia.is-closed .cv-horario__h { font-style: normal; opacity: .7; }
+.cv-horario__dia:not(.is-closed) .cv-horario__h { font-style: normal; color: var(--on-dark); font-weight: 500; }
+.cv-estadia { padding-bottom: calc(var(--sec-pad) + clamp(130px, 19vw, 290px)) !important; }
+.cv-estadia__item { background: color-mix(in oklab, var(--carbon) 88%, var(--on-dark)); }
+/* el pie: tres datos en tablillas, sin huecos */
+.cv-pie-datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: var(--s-7) 0 0; }
+.cv-pie-datos > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 4px; align-content: start; padding: 20px 22px; border-radius: 18px; background: color-mix(in oklab, var(--cal) 55%, transparent); border: 1px solid color-mix(in oklab, var(--barro) 18%, transparent); }
+.cv-pie-datos svg { grid-row: 1 / span 2; width: 30px; height: 30px; color: var(--teja); margin-top: 2px; }
+.cv-pie-datos dt { font-family: var(--font-display); font-size: 20px; line-height: 1.2; }
+.cv-pie-datos dd { margin: 0; display: grid; gap: 2px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.cv-pie-datos dd .link { color: var(--ink); font-weight: 500; justify-self: start; min-height: 0; }
+@media (max-width: 1023px) { .cv-pie-datos { grid-template-columns: 1fr; } }
+.cv-estadia__item { align-content: center; }
+@media (max-width: 639px) {
+  .cv-horario__show { grid-area: 2 / 1 / 3 / 4 !important; justify-self: start; }
+  .cv-horario__h { grid-area: 1 / 4 / 3 / 5 !important; white-space: nowrap; }
+}
+main > section.cv-estadia { padding-bottom: calc(clamp(110px, 17vw, 260px) + 24px) !important; }
