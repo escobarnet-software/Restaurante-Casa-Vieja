@@ -574,3 +574,17 @@ main > section.cv-estadia { padding-bottom: calc(clamp(110px, 17vw, 260px) + 24p
 /* tablillas del pie: fondo de cal opaco y texto en barro, contraste AA aunque cambie el fondo */
 .cv-pie-datos > div { background: var(--cal) var(--grain); }
 .cv-pie-datos dd { color: var(--barro); }
+/* cada tarjeta lleva su foto real dentro del arco; el icono queda como medallón sobre el borde */
+.cv-estadia__item { padding: 10px 10px 26px; align-content: start; border-radius: 50% 50% 14px 14px / 150px 150px 14px 14px; }
+.cv-estadia__item::before { display: none; }
+.cv-estadia__pic { margin: 0 0 -30px; width: 100%; aspect-ratio: 4 / 4.4; overflow: hidden; border-radius: 50% 50% 6px 6px / 140px 140px 6px 6px; background: var(--carbon-2); }
+.cv-estadia__pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: scale 700ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .cv-estadia__item:hover .cv-estadia__pic img { scale: 1.03; } }
+.cv-estadia__ico { position: relative; width: 60px; height: 60px; padding: 12px; margin: 0 0 4px; border-radius: 50%; background: var(--carbon); border: 1px solid rgba(227, 162, 122, .5); box-sizing: border-box; }
+.cv-estadia__item h3, .cv-estadia__item p, .cv-estadia__item .link { margin-inline: 12px !important; }
+@media (max-width: 639px) {
+  .cv-estadia__item { border-radius: 50% 50% 14px 14px / 120px 120px 14px 14px; }
+  .cv-estadia__pic { aspect-ratio: 4 / 3.4; border-radius: 50% 50% 6px 6px / 112px 112px 6px 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .cv-estadia__pic img { transition: none; } }
+.cv-estadia__grid { align-items: start; }
