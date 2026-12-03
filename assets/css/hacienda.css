@@ -588,3 +588,15 @@ main > section.cv-estadia { padding-bottom: calc(clamp(110px, 17vw, 260px) + 24p
 }
 @media (prefers-reduced-motion: reduce) { .cv-estadia__pic img { transition: none; } }
 .cv-estadia__grid { align-items: start; }
+
+/* la dirección de la portada lleva a Cómo llegar */
+.cv-hero__dir { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; color: inherit; text-decoration: underline; text-decoration-color: rgba(244, 236, 226, .4); text-underline-offset: 4px; transition: text-decoration-color 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .cv-hero__dir:hover { text-decoration-color: currentColor; } }
+.cv-hero__dir:focus-visible { outline: 2px solid var(--on-dark); outline-offset: 3px; border-radius: 4px; }
+
+/* en el teléfono, el título del show y su cartel van centrados */
+@media (max-width: 639px) {
+  .cv-show__text { justify-items: center; text-align: center; }
+  .cv-show__lead { margin-inline: auto; }
+  .cv-cartel { justify-items: center; }
+}
