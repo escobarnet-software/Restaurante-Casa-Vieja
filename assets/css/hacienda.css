@@ -42,7 +42,9 @@ footer.closing > .wrap { display: grid; grid-template-rows: auto auto; }
   display: inline-flex; align-items: center; gap: var(--s-3); margin: 0;
   font: 600 12.5px/1 var(--font-text); letter-spacing: .2em; text-transform: uppercase; color: var(--teja);
 }
-.cv-eyebrow svg { width: 72px; height: 12px; color: currentColor; opacity: .85; }
+.cv-orn { display: block; width: 96px; height: 16px; color: var(--teja); opacity: .85; }
+.cv-corredor .cv-orn, .cv-reserva .cv-orn { color: #e9a476; }
+.cv-reserva__intro .cv-orn { margin-bottom: var(--s-3); }
 
 /* ---------- portada: el fogón a pantalla completa ---------- */
 .cv-hero {
