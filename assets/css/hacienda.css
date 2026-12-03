@@ -278,7 +278,14 @@ footer.closing > .wrap { row-gap: var(--s-7) !important; }
 }
 /* arco apuntado de capilla, en madera de barro */
 .marco--ojiva { padding: 9px; background: var(--fs); }
-.marco--ojiva, .marco--ojiva .marco__win { clip-path: polygon(0.00% 34.00%, 0.55% 29.90%, 2.19% 25.84%, 4.89% 21.87%, 8.65% 18.03%, 13.40% 14.37%, 19.10% 10.92%, 25.69% 7.73%, 33.09% 4.82%, 41.22% 2.24%, 50.00% 0.00%, 58.78% 2.24%, 66.91% 4.82%, 74.31% 7.73%, 80.90% 10.92%, 86.60% 14.37%, 91.35% 18.03%, 95.11% 21.87%, 97.81% 25.84%, 99.45% 29.90%, 100.00% 34.00%, 100.00% 100.00%, 0.00% 100.00%); }
+.marco--ojiva, .marco--ojiva .marco__win {
+  /* dos arcos del ancho del marco, cada uno con centro en el arranque contrario, más el rectángulo de abajo */
+  --c1: radial-gradient(ellipse 100% 39.3% at 100% 34%, #000 calc(100% - 1px), transparent 100%);
+  --c2: radial-gradient(ellipse 100% 39.3% at 0 34%, #000 calc(100% - 1px), transparent 100%);
+  --rc: linear-gradient(#000 0 0) 0 100% / 100% 66.5% no-repeat;
+  -webkit-mask: var(--rc), var(--c1), var(--c2); -webkit-mask-composite: source-over, source-in;
+  mask: var(--rc), var(--c1), var(--c2); mask-composite: add, intersect;
+}
 /* postal: papel claro, inclinada; se endereza al pasar el cursor */
 .marco--postal {
   padding: 12px; background: #fbf7f0; rotate: -2.2deg; transition: rotate 450ms var(--ease-out);
@@ -418,12 +425,12 @@ main > section { overflow-x: clip; }
 .cv-horario__head p { margin: 0; color: var(--on-dark-muted); line-height: 1.55; max-width: 36ch; }
 .cv-horario__ask { color: var(--on-dark); text-decoration-color: rgba(244, 236, 226, .45); }
 .cv-horario__dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-.cv-horario__dia { display: grid; grid-template-rows: auto auto auto; justify-items: center; align-content: start; gap: 8px; padding: 20px 6px; text-align: center; border-left: 1px solid rgba(244, 236, 226, .14); border-radius: 16px; }
+.cv-horario__dia { display: grid; grid-template-rows: auto auto auto; justify-items: center; align-content: start; gap: 8px; padding: 20px 6px; text-align: center; border-left: 1px solid rgba(244, 236, 226, .14); }
 .cv-horario__dia:first-child { border-left-color: transparent; }
 .cv-horario__nom { font-family: var(--font-display); font-size: 18px; line-height: 1.1; }
 .cv-horario__h { font-size: 13px; line-height: 1.3; color: var(--on-dark-muted); font-style: italic; }
 .cv-horario__hoy { order: -1; visibility: hidden; padding: 3px 10px; border-radius: 999px; background: var(--teja); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-.cv-horario__dia.is-today { background: rgba(244, 236, 226, .08); border-left-color: transparent; }
+.cv-horario__dia.is-today { background: rgba(244, 236, 226, .08); border-left: 0; border-radius: 16px; }
 .cv-horario__dia.is-today + .cv-horario__dia { border-left-color: transparent; }
 .cv-horario__dia.is-today .cv-horario__hoy { visibility: visible; }
 @media (max-width: 1279px) { .cv-horario { grid-template-columns: 1fr; row-gap: 28px; } .cv-horario__head p { max-width: 60ch; } }
@@ -431,8 +438,9 @@ main > section { overflow-x: clip; }
   .cv-horario { border-radius: 50% 50% 18px 18px / 34px 34px 18px 18px; padding: 44px 20px 20px; }
   .cv-horario::before { border-radius: 50% 50% 11px 11px / 27px 27px 11px 11px; }
   .cv-horario__dias { grid-template-columns: 1fr; }
-  .cv-horario__dia { grid-template-columns: auto auto minmax(0, 1fr); grid-template-rows: auto; justify-items: start; align-items: center; gap: 10px; padding: 14px 12px; border-left: 0; border-top: 1px solid rgba(244, 236, 226, .12); text-align: left; border-radius: 12px; }
+  .cv-horario__dia { grid-template-columns: auto auto minmax(0, 1fr); grid-template-rows: auto; justify-items: start; align-items: center; gap: 10px; padding: 14px 12px; border-left: 0; border-top: 1px solid rgba(244, 236, 226, .12); text-align: left; }
   .cv-horario__dia:first-child, .cv-horario__dia.is-today, .cv-horario__dia.is-today + .cv-horario__dia { border-top-color: transparent; }
+  .cv-horario__dia.is-today { border-top: 0; border-radius: 12px; }
   .cv-horario__hoy { order: 0; }
   .cv-horario__hoy:not(.is-today *) { display: none; }
   .cv-horario__h { grid-column: 3; justify-self: end; }
